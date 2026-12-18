@@ -27,7 +27,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $notes = @'
-          EZOffice 为 Windows 桌面版 Word、Excel 和 PowerPoint 提供 Shift + 滚轮横向滚动和本地定时保存。
+          ## Word 文献编号批量上下标
+
+          在 Word 中选中一段或多段正文，打开 **EZOffice → 快捷功能**，点击 **区域上标** 或 **区域下标**。
+
+          - 处理选区内完整的 `[1]`、`[12]` 等编号，包含方括号。
+          - 支持普通文本和 Word REF 交叉引用混排，保留引用链接及 F9 更新后的上下标格式。
+          - 已在 Word 兼容模式的 `.doc` 文件中验证自动编号文献的交叉引用。
+
+          ## 安装或升级
 
           下载 `EZOffice.zip`，关闭三个 Office 应用，解压后双击 `Install.cmd`。打开文件后，可在 **EZOffice** 功能区分别设置两个开关及 1–120 分钟的保存间隔。
           '@

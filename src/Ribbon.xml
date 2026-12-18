@@ -16,6 +16,12 @@
                    supertip="输入 1–120 之间的整数，按 Enter 应用。" />
           <labelControl id="EZOfficeSaveStatus" getLabel="GetSaveStatus" />
         </group>
+        <group id="EZOfficeQuickTools" label="快捷功能" getVisible="ShowCitationTools">
+          <button id="EZOfficeCitationSuper" label="区域上标" onAction="ApplyCitationScript"
+                  supertip="将选中文字中的 [1]、[12] 等完整编号连同方括号设为上标。"/>
+          <button id="EZOfficeCitationSub" label="区域下标" onAction="ApplyCitationScript"
+                  supertip="将选中文字中的 [1]、[12] 等完整编号连同方括号设为下标。"/>
+        </group>
       </tab>
     </tabs>
   </ribbon>

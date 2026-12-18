@@ -2,7 +2,7 @@ using System;
 using System.Runtime.InteropServices;
 
 [assembly: ComVisible(false)]
-[assembly: System.Reflection.AssemblyVersion("1.1.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.2.0.0")]
 
 namespace EZOffice
 {
@@ -77,5 +77,12 @@ namespace EZOffice
 
         [DispId(9)]
         string GetScrollLabel([MarshalAs(UnmanagedType.IDispatch)] object control);
+
+        [DispId(10)]
+        [return: MarshalAs(UnmanagedType.VariantBool)]
+        bool ShowCitationTools([MarshalAs(UnmanagedType.IDispatch)] object control);
+
+        [DispId(11)]
+        void ApplyCitationScript([MarshalAs(UnmanagedType.IDispatch)] object control);
     }
 }

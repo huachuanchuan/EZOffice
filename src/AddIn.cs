@@ -50,6 +50,23 @@ namespace EZOffice
         }
 
         public void RibbonLoaded(object ribbonUi) { ribbon = ribbonUi; }
+        public bool ShowCitationTools(object control) { return host != null && host.Name == "Word"; }
+
+        public void ApplyCitationScript(object control)
+        {
+            if (!ShowCitationTools(control))
+                return;
+            try
+            {
+                string id = ((dynamic)control).Id;
+                host.FormatSelectedCitations(id == "EZOfficeCitationSuper");
+            }
+            catch (COMException error)
+            {
+                Trace.WriteLine(error);
+                MessageBox.Show("Word 无法完成格式修改，请确认所选内容可编辑。", "EZOffice");
+            }
+        }
         public bool GetScrollEnabled(object control) { return scroll != null; }
         public string GetScrollLabel(object control)
         {

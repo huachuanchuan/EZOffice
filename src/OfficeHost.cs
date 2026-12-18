@@ -1,5 +1,6 @@
 using System;
 using System.Diagnostics;
+using System.Text.RegularExpressions;
 
 namespace EZOffice
 {
@@ -23,6 +24,75 @@ namespace EZOffice
                     default: throw new NotSupportedException("EZOffice supports Word, Excel and PowerPoint.");
                 }
             }
+        }
+
+        public void FormatSelectedCitations(bool superscript)
+        {
+            dynamic selection = application.Selection;
+            if (selection == null || (int)selection.Type != 2) // wdSelectionNormal
+                return;
+            dynamic range = selection.Range.Duplicate;
+            dynamic fields = range.Fields;
+            int end = range.End;
+
+            // Word Find can stop at a field. Work backwards so adding a field
+            // switch never invalidates the positions still to be processed.
+            for (int i = fields.Count; i > 0; i--)
+            {
+                dynamic field = fields[i];
+                dynamic result = field.Result;
+                int after = (int)result.End + 1;
+                int before = (int)field.Code.Start - 1;
+                FormatPlainCitations(range.Duplicate, after, end, superscript);
+                if ((int)field.Type == 3 && before >= (int)range.Start && after <= end &&
+                    Regex.IsMatch((string)result.Text ?? "", @"\A\[[0-9]+\]\z"))
+                    FormatReference(field, superscript);
+                end = before;
+            }
+            FormatPlainCitations(range.Duplicate, (int)range.Start, end, superscript);
+        }
+
+        private static void FormatPlainCitations(dynamic range, int start, int end, bool superscript)
+        {
+            while (start < end)
+            {
+                range.SetRange(start, end);
+                dynamic find = range.Find;
+                find.ClearFormatting();
+                // wdFindStop plus explicit bounds keep Word inside the original selection.
+                if (!(bool)find.Execute(@"\[[0-9]@\]", false, false, true, false, false, true, 0, false))
+                    break;
+                int next = range.End;
+                if ((int)range.Start < start || next <= start || next > end)
+                    break;
+                SetScript(range, superscript);
+                start = next;
+            }
+        }
+
+        private static void FormatReference(dynamic field, bool superscript)
+        {
+            // CHARFORMAT reads the first character of REF on refresh.
+            // Otherwise preserve the result's own formatting with MERGEFORMAT.
+            dynamic code = field.Code;
+            string text = code.Text;
+            if (Regex.IsMatch(text, @"\\\*\s*CHARFORMAT\b", RegexOptions.IgnoreCase))
+            {
+                int first = (int)code.Start + text.Length - text.TrimStart().Length;
+                code.SetRange(first, first + 1);
+                SetScript(code, superscript);
+            }
+            else if (!Regex.IsMatch(text, @"\\\*\s*MERGEFORMAT\b", RegexOptions.IgnoreCase))
+                code.InsertAfter(@" \* MERGEFORMAT ");
+            SetScript(field.Result, superscript);
+        }
+
+        private static void SetScript(dynamic range, bool superscript)
+        {
+            if (superscript)
+                range.Font.Superscript = -1;
+            else
+                range.Font.Subscript = -1;
         }
 
         public object GetFilesReadyForSaving()

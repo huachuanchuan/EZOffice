@@ -1,6 +1,6 @@
 # EZOffice
 
-EZOffice是一个 Windows 桌面版 Office 加载项，为 **Word、Excel 和 PowerPoint** 提供 **Shift + 滚轮横向滚动**和**本地定时保存**。每个应用都有自己的 **EZOffice** 功能区选项卡，可独立设置两项功能，无需打开侧边栏。
+EZOffice 是一个 Windows 桌面版 Office 加载项，为 **Word、Excel 和 PowerPoint** 提供 **Shift + 滚轮横向滚动**和**本地定时保存**。Word 还支持批量设置文献编号的上下标。所有操作都在 **EZOffice** 功能区完成。
 
 [下载最新版安装包](https://github.com/huachuanchuan/EZOffice/releases/latest/download/EZOffice.zip)
 
@@ -14,6 +14,7 @@ EZOffice是一个 Windows 桌面版 Office 加载项，为 **Word、Excel 和 Po
 
 ## 使用
 
+- **快捷功能（Word）**：选中一段文字，点击 **区域上标** 或 **区域下标**，将选区内完整的 `[1]`、`[12]` 等编号连同方括号设为对应格式。支持普通文本和 Word 的 REF 交叉引用。插件保留引用链接，按 F9 更新域后仍保留上下标。
 - **横向滚动**默认开启。将鼠标指向 Word 页面、Excel 工作表或 PowerPoint 的幻灯片编辑区，按住 **Shift** 滚动滚轮。向上滚往左，向下滚往右。Word 和 PowerPoint 可放大内容以产生横向滚动空间。
 - **自动保存**默认关闭。打开开关后，插件定时把该应用内已命名、有修改且可写的本地文件保存回原文件。新文件先按 **Ctrl+S** 选定本地文件名。插件会跳过只读文件、网络位置和检测到的 OneDrive 同步目录。
 - **间隔（分钟）**默认为 **5**，可输入 **1–120** 的整数，按 **Enter** 应用。每个应用分别记住开关和间隔，保存结果显示在功能区。
